@@ -5,7 +5,7 @@ module.exports = {
       shop_id:              { type: Sequelize.INTEGER,                     allowNull: false,
                               references: { model: 'shops', key: 'id' },
                               onDelete: 'CASCADE' },
-      stars:                { type: Sequelize.TINYINT,                     allowNull: false },
+      stars:                { type: Sequelize.SMALLINT,                    allowNull: false },
       comment:              { type: Sequelize.TEXT,                        allowNull: false },
       sentiment:            { type: Sequelize.STRING(8),                   allowNull: false },
       redirected_to_google: { type: Sequelize.BOOLEAN,                     defaultValue: false },

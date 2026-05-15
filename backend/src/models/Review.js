@@ -5,7 +5,7 @@ const Review = sequelize.define('Review', {
   id:                   { type: DataTypes.INTEGER,                     primaryKey: true, autoIncrement: true },
   shop_id:              { type: DataTypes.INTEGER,                     allowNull: false },
   reviewer_name:        { type: DataTypes.STRING(100),                 allowNull: true },
-  stars:                { type: DataTypes.TINYINT,                     allowNull: false },
+  stars:                { type: DataTypes.SMALLINT,                    allowNull: false },
   comment:              { type: DataTypes.TEXT,                        allowNull: false },
   sentiment:            { type: DataTypes.STRING(8),                   allowNull: false },
   redirected_to_google: { type: DataTypes.BOOLEAN,                     defaultValue: false },
