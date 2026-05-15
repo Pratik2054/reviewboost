@@ -1,5 +1,4 @@
-const reviewService   = require('../services/reviewService');
-const whatsappService = require('../services/whatsappService');
+const reviewService = require('../services/reviewService');
 
 exports.submitReview = async (req, res) => {
   const { shop_id, stars, comment, reviewer_name } = req.body;
@@ -18,18 +17,6 @@ exports.submitReview = async (req, res) => {
 
     const redirectedToGoogle = sentiment === 'positive';
     await reviewService.submitReview({ shopId: shop_id, stars, comment, sentiment, redirectedToGoogle, reviewerName: reviewer_name || null });
-
-    // Fire WhatsApp alert for negative reviews — non-blocking, never fails the request
-    if (sentiment === 'negative' && shop.owner_phone) {
-      whatsappService.sendNegativeReviewAlert({
-        ownerPhone:   shop.owner_phone,
-        ownerName:    shop.owner_name,
-        shopName:     shop.shop_name,
-        stars,
-        comment,
-        reviewerName: reviewer_name || null,
-      });
-    }
 
     res.status(201).json({
       sentiment,
