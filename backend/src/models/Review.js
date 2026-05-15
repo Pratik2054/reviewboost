@@ -7,7 +7,7 @@ const Review = sequelize.define('Review', {
   reviewer_name:        { type: DataTypes.STRING(100),                 allowNull: true },
   stars:                { type: DataTypes.TINYINT,                     allowNull: false },
   comment:              { type: DataTypes.TEXT,                        allowNull: false },
-  sentiment:            { type: DataTypes.ENUM('positive', 'negative'), allowNull: false },
+  sentiment:            { type: DataTypes.STRING(8),                   allowNull: false },
   redirected_to_google: { type: DataTypes.BOOLEAN,                     defaultValue: false },
   owner_reply:          { type: DataTypes.TEXT,                         allowNull: true },
 }, {

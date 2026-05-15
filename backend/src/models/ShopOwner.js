@@ -7,7 +7,7 @@ const ShopOwner = sequelize.define('ShopOwner', {
   email:    { type: DataTypes.STRING,  allowNull: false, unique: true },
   password: { type: DataTypes.STRING,  allowNull: false },
   phone:    { type: DataTypes.STRING(20) },
-  plan:     { type: DataTypes.ENUM('free', 'pro'), defaultValue: 'free', allowNull: false },
+  plan:     { type: DataTypes.STRING(4), defaultValue: 'free', allowNull: false },
 }, {
   tableName:  'shop_owners',
   timestamps: true,

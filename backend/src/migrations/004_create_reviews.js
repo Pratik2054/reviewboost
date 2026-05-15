@@ -7,7 +7,7 @@ module.exports = {
                               onDelete: 'CASCADE' },
       stars:                { type: Sequelize.TINYINT,                     allowNull: false },
       comment:              { type: Sequelize.TEXT,                        allowNull: false },
-      sentiment:            { type: Sequelize.ENUM('positive', 'negative'), allowNull: false },
+      sentiment:            { type: Sequelize.STRING(8),                   allowNull: false },
       redirected_to_google: { type: Sequelize.BOOLEAN,                     defaultValue: false },
       created_at:           { type: Sequelize.DATE,                        defaultValue: Sequelize.fn('NOW') },
     });
