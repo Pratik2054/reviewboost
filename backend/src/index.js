@@ -49,7 +49,7 @@ cron.schedule('0 9 * * 1', async () => {
               so.name AS owner_name, so.email AS owner_email
        FROM shops s
        JOIN shop_owners so ON so.id = s.owner_id
-       WHERE s.is_active = 1`,
+       WHERE s.is_active = true`,
       { type: QueryTypes.SELECT }
     );
 

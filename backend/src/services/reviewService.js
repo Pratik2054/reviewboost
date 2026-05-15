@@ -8,7 +8,7 @@ exports.findActiveShop = async (shopId) => {
             so.name AS owner_name, so.phone AS owner_phone
      FROM shops s
      JOIN shop_owners so ON so.id = s.owner_id
-     WHERE s.id = :shopId AND s.is_active = 1
+     WHERE s.id = :shopId AND s.is_active = true
      LIMIT 1`,
     { replacements: { shopId }, type: QueryTypes.SELECT }
   );
