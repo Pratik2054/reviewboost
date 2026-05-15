@@ -1,0 +1,46 @@
+.star-rating {
+  text-align: center;
+  user-select: none;
+}
+
+.star-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0 10px;
+}
+
+.star {
+  cursor: pointer;
+  color: #E2E8F0;
+  transition: color 0.15s, transform 0.15s, filter 0.15s;
+  display: inline-block;
+  line-height: 1;
+  filter: drop-shadow(0 0 0 transparent);
+}
+
+.star.active {
+  color: #F59E0B;
+  transform: scale(1.15);
+  filter: drop-shadow(0 3px 10px rgba(245, 158, 11, 0.55));
+}
+
+.star:hover {
+  transform: scale(1.22);
+  color: #FCD34D;
+  filter: drop-shadow(0 3px 10px rgba(245, 158, 11, 0.45));
+}
+
+.star-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #94A3B8;
+  min-height: 24px;
+  transition: color 0.2s;
+  letter-spacing: 0.2px;
+}
+
+.star-label.has-value {
+  color: #4F46E5;
+}

@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap');
+
+/* ── Page ── */
+.wall-page {
+  min-height: 100vh;
+  background: #F2F4FB;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ── Loading / Error ── */
+.wall-page-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0c0a2e;
+}
+
+.wall-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255,255,255,0.12);
+  border-top-color: var(--accent, #6366F1);
+  border-radius: 50%;
+  animation: wallSpin 0.75s linear infinite;
+}
+
+@keyframes wallSpin { to { transform: rotate(360deg); } }
+
+.wall-loading-txt { color: rgba(255,255,255,0.5); font-size: 14px; margin-top: 16px; }
+.wall-error-icon  { font-size: 48px; margin-bottom: 12px; }
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.wall-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 24px 64px;
+}
+
+.wall-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.wall-hero-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* subtle dot-grid overlay */
+.wall-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wall-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Logo / Avatar */
+.wall-logo {
+  height: 72px;
+  max-width: 200px;
+  object-fit: contain;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  background: rgba(255,255,255,0.12);
+  padding: 10px 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.12);
+}
+
+.wall-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 22px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 0 3px rgba(255,255,255,0.15);
+}
+
+/* Shop text */
+.wall-shop-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 10px;
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.2);
+}
+
+.wall-shop-addr {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  margin: 0 0 32px;
+  max-width: 480px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Stats row */
+.wall-stats-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.wall-stat-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 16px;
+  padding: 14px 28px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  min-width: 110px;
+}
+
+.wall-stat-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.wall-star { font-size: 20px; opacity: 0.9; }
+
+.wall-stat-lbl {
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Share button */
+.wall-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.28);
+  color: #fff;
+  border-radius: 14px;
+  padding: 14px 32px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  letter-spacing: 0.3px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.wall-share-btn:hover {
+  background: rgba(255,255,255,0.22);
+  border-color: rgba(255,255,255,0.45);
+  transform: translateY(-2px);
+}
+
+.wall-share-btn:active { transform: scale(0.97); }
+
+.wall-share-icon {
+  font-size: 16px;
+  line-height: 1;
+  display: inline-block;
+  transform: rotate(0deg);
+  transition: transform 0.2s;
+}
+
+.wall-share-btn:hover .wall-share-icon { transform: rotate(45deg); }
+
+/* ══════════════════════════════════════════
+   CONTENT
+══════════════════════════════════════════ */
+.wall-content {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+}
+
+/* Section divider label */
+.wall-section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.wall-section-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #CBD5E1, transparent);
+}
+
+.wall-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+
+/* ── Grid ── */
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* ── Card ── */
+.wall-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 26px 24px;
+  border: 1px solid rgba(226,232,240,0.8);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04), 0 6px 24px rgba(79,70,229,0.05);
+  transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s;
+  animation: wallFadeUp 0.5s cubic-bezier(0.16,1,0.3,1) both;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.wall-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06), 0 20px 56px rgba(79,70,229,0.13);
+}
+
+@keyframes wallFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Decorative quote */
+.wall-card-quote {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 64px;
+  line-height: 0.6;
+  color: var(--accent, #4F46E5);
+  opacity: 0.12;
+  margin-bottom: 12px;
+  font-weight: 700;
+  user-select: none;
+}
+
+/* Stars */
+.wall-card-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 14px;
+}
+
+.wstar { font-size: 15px; }
+.wstar-on  { color: #F59E0B; }
+.wstar-off { color: #E2E8F0; }
+
+/* Comment */
+.wall-card-comment {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.8;
+  margin: 0;
+  flex: 1;
+}
+
+/* Footer */
+.wall-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.wall-card-avatar-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent, #4F46E5), #7C3AED);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.wall-card-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.wall-card-author {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.wall-card-time {
+  font-size: 11px;
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+/* ── Empty state ── */
+.wall-empty {
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.wall-empty-icon  { font-size: 52px; margin-bottom: 16px; }
+.wall-empty-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: #0F172A; margin: 0 0 8px; }
+.wall-empty-sub   { font-size: 14px; color: #94A3B8; margin: 0; }
+
+/* ── Footer ── */
+.wall-footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #94A3B8;
+  border-top: 1px solid rgba(226,232,240,0.6);
+  letter-spacing: 0.2px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .wall-hero        { padding: 52px 16px 48px; }
+  .wall-shop-name   { font-size: 26px; }
+  .wall-stat-pill   { padding: 12px 20px; min-width: 90px; }
+  .wall-stat-num    { font-size: 22px; }
+  .wall-content     { padding: 40px 16px 60px; }
+  .wall-grid        { grid-template-columns: 1fr; }
+}
