@@ -25,8 +25,8 @@ async function runMigrations() {
     const { up } = require(path.join(__dirname, file));
     console.log(`Running migration: ${file}`);
     await up(queryInterface, Sequelize);
-    await sequelize.query('INSERT INTO SequelizeMeta (name) VALUES (?)', {
-      replacements: [file],
+    await sequelize.query('INSERT INTO SequelizeMeta (name) VALUES ($1)', {
+      bind: [file],
     });
     console.log(`Completed: ${file}`);
   }

@@ -1,15 +1,27 @@
 const { Sequelize } = require('sequelize');
 
-const sequelize = new Sequelize(
-  process.env.DB_NAME     || 'productreview',
-  process.env.DB_USER     || 'pruser',
-  process.env.DB_PASSWORD || 'prpassword123',
-  {
-    host:    process.env.DB_HOST || 'localhost',
-    port:    parseInt(process.env.DB_PORT || '3306'),
-    dialect: 'mysql',
+let sequelize;
+
+if (process.env.DATABASE_URL) {
+  sequelize = new Sequelize(process.env.DATABASE_URL, {
+    dialect: 'postgres',
+    dialectOptions: {
+      ssl: { require: true, rejectUnauthorized: false },
+    },
     logging: false,
-  }
-);
+  });
+} else {
+  sequelize = new Sequelize(
+    process.env.DB_NAME     || 'productreview',
+    process.env.DB_USER     || 'postgres',
+    process.env.DB_PASSWORD || 'password',
+    {
+      host:    process.env.DB_HOST || 'localhost',
+      port:    parseInt(process.env.DB_PORT || '5432'),
+      dialect: 'postgres',
+      logging: false,
+    }
+  );
+}
 
 module.exports = sequelize;

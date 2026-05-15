@@ -4,7 +4,6 @@ module.exports = {
       type:         Sequelize.STRING(100),
       allowNull:    true,
       defaultValue: null,
-      after:        'shop_id',
     });
   },
   down: async (queryInterface) => {
